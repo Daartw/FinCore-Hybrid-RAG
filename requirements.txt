@@ -1,0 +1,22 @@
+# --- API ---
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# --- LLM / Orquestación agéntica ---
+langgraph==0.2.60
+langchain-core==0.3.28
+langchain-openai==0.2.14
+langchain-text-splitters==0.3.4
+
+# --- Base de datos ---
+psycopg[binary]==3.2.3
+psycopg-pool==3.2.4
+pgvector==0.3.6
+
+# --- Guardrails SQL (parser AST) ---
+sqlglot==25.34.1
+
+# --- Tests ---
+pytest==8.3.4

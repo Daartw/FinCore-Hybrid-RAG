@@ -1,0 +1,163 @@
+FINCORE BANK - MANUAL DE POLÍTICAS DE CRÉDITO Y CUMPLIMIENTO NORMATIVO
+Versión 4.2 - Vigente desde el 1 de marzo de 2026
+Documento interno. Aprobado por el Comité de Riesgo de Crédito y el Comité de Cumplimiento.
+Todos los montos se expresan en pesos chilenos (CLP) salvo indicación expresa.
+
+
+SECCIÓN 1. DISPOSICIONES GENERALES
+
+Artículo 1.1 - Objetivo
+El presente manual establece los criterios mínimos de admisión, evaluación y aprobación de créditos de consumo y créditos hipotecarios otorgados por FinCore Bank a personas naturales, así como las obligaciones de prevención de lavado de activos y financiamiento del terrorismo aplicables a toda operación crediticia.
+
+Artículo 1.2 - Principio de evaluación integral
+Ninguna solicitud se aprueba considerando un único indicador. La decisión debe combinar capacidad de pago, comportamiento de pago, estabilidad de ingresos, nivel de endeudamiento y cumplimiento normativo. Cuando un criterio excluyente no se cumple, la solicitud se rechaza aunque el resto de indicadores sea favorable.
+
+Artículo 1.3 - Definiciones
+a) Ingreso mensual: renta líquida mensual acreditada (remuneración, honorarios o pensión) promedio de los últimos 6 meses.
+b) Carga financiera: suma de todas las cuotas mensuales de créditos vigentes del cliente, incluida la cuota del nuevo crédito solicitado, dividida por el ingreso mensual, expresada en porcentaje.
+c) Score crediticio: puntaje interno FinCore en escala de 1 a 999, calculado a partir del comportamiento de pago interno y de fuentes externas.
+d) Mora: número de días de atraso en el pago de una cuota vencida.
+e) DICOM: registro de morosidades y protestos del boletín comercial.
+f) PEP: Persona Expuesta Políticamente, según la definición de la Unidad de Análisis Financiero (UAF).
+g) LTV (Loan To Value): relación entre el monto del crédito hipotecario y el menor valor entre la tasación y el precio de compraventa del inmueble.
+
+Artículo 1.4 - Categorías de riesgo por score
+- Categoría A: score igual o superior a 800. Riesgo bajo.
+- Categoría B: score entre 700 y 799. Riesgo moderado.
+- Categoría C: score entre 600 y 699. Riesgo medio.
+- Categoría D: score entre 450 y 599. Riesgo alto.
+- Categoría E: score inferior a 450. Riesgo muy alto.
+
+
+SECCIÓN 2. CRÉDITO DE CONSUMO
+
+Artículo 2.1 - Requisitos de admisión del solicitante
+a) Edad mínima de 18 años al momento de la solicitud.
+b) Edad máxima de 75 años al término del plazo del crédito.
+c) Ingreso mensual mínimo de $500.000.
+d) No registrar morosidades vigentes en DICOM. Este criterio es EXCLUYENTE.
+e) No registrar créditos castigados en FinCore Bank en los últimos 5 años. Este criterio es EXCLUYENTE.
+
+Artículo 2.2 - Estabilidad laboral (antigüedad mínima)
+- Trabajadores dependientes con contrato indefinido: mínimo 6 meses de antigüedad laboral continua.
+- Trabajadores dependientes con contrato a plazo fijo: mínimo 12 meses de antigüedad laboral continua.
+- Trabajadores independientes: mínimo 24 meses de emisión continua de boletas de honorarios o de inicio de actividades.
+- Pensionados: sin exigencia de antigüedad; se considera la pensión como ingreso estable.
+
+Artículo 2.3 - Score mínimo
+El score crediticio mínimo para crédito de consumo es 600 (categoría C o superior). Solicitudes con score entre 550 y 599 sólo pueden ser aprobadas como excepción por el Comité de Crédito con aval o garantía adicional. Score inferior a 550 implica rechazo automático.
+
+Artículo 2.4 - Capacidad de pago (carga financiera)
+a) Carga financiera igual o inferior al 40%: cumple.
+b) Carga financiera mayor al 40% y hasta el 50%: la solicitud pasa a estado REQUIERE REVISIÓN y debe ser evaluada por un analista senior, quien podrá reducir el monto o ampliar el plazo.
+c) Carga financiera superior al 50%: rechazo. Este criterio es EXCLUYENTE.
+
+Artículo 2.5 - Comportamiento de pago
+a) Mora vigente superior a 30 días en cualquier producto FinCore: rechazo. Este criterio es EXCLUYENTE.
+b) Mora vigente entre 1 y 30 días: la solicitud queda en REQUIERE REVISIÓN hasta regularizar la deuda.
+c) Más de 2 avances en efectivo con tarjeta de crédito en los últimos 90 días se considera señal de estrés de liquidez y debe ser documentado por el analista.
+
+Artículo 2.6 - Montos y plazos
+a) Monto mínimo: $300.000. Monto máximo: 10 veces el ingreso mensual, con tope de $40.000.000.
+b) Plazo mínimo 6 meses y plazo máximo 60 meses.
+c) Clientes categoría A o B del segmento preferente o premium pueden acceder a un monto máximo de 15 veces el ingreso mensual.
+d) Seguro de desgravamen obligatorio para montos superiores a $5.000.000.
+
+Artículo 2.7 - Tasas referenciales
+- Categoría A: desde 12,9% anual.
+- Categoría B: desde 15,9% anual.
+- Categoría C: desde 21,9% anual.
+La tasa final nunca podrá exceder la Tasa Máxima Convencional vigente publicada por la Comisión para el Mercado Financiero (CMF).
+
+
+SECCIÓN 3. CRÉDITO HIPOTECARIO
+
+Artículo 3.1 - Requisitos de admisión del solicitante
+a) Edad mínima de 21 años al momento de la solicitud.
+b) Edad máxima de 80 años al término del plazo del crédito. El plazo se ajustará a la baja para cumplir esta condición.
+c) Ingreso mensual mínimo de $1.200.000. Se permite complementar renta con cónyuge o conviviente civil codeudor.
+d) No registrar morosidades vigentes en DICOM ni créditos castigados. Criterio EXCLUYENTE.
+
+Artículo 3.2 - Estabilidad laboral (antigüedad mínima)
+- Dependientes con contrato indefinido: mínimo 12 meses de antigüedad laboral continua.
+- Dependientes con contrato a plazo fijo: no son sujetos de crédito hipotecario salvo que acrediten 24 meses continuos con el mismo empleador.
+- Independientes: mínimo 24 meses de emisión de boletas o inicio de actividades, acreditados con las dos últimas declaraciones anuales de impuesto a la renta.
+- Pensionados: admisibles, sujetos al límite de edad del Artículo 3.1 b).
+
+Artículo 3.3 - Score mínimo
+El score crediticio mínimo para crédito hipotecario es 700 (categoría B o superior). No se aceptan excepciones bajo 650.
+
+Artículo 3.4 - Capacidad de pago
+a) Relación dividendo/renta: el dividendo hipotecario mensual (incluidos seguros) no podrá superar el 25% del ingreso mensual. Criterio EXCLUYENTE.
+b) Carga financiera total (incluido el nuevo dividendo) no podrá superar el 50% del ingreso mensual. Criterio EXCLUYENTE.
+c) Si la carga financiera total se encuentra entre 45% y 50%, la operación requiere aprobación del Comité de Crédito.
+
+Artículo 3.5 - Financiamiento y pie
+a) LTV máximo del 80% para primera vivienda; el solicitante debe aportar un pie mínimo del 20%.
+b) LTV máximo del 70% para segunda vivienda o fines de inversión; pie mínimo del 30%.
+c) Plazo mínimo 8 años y plazo máximo 30 años.
+d) Monto mínimo del crédito: equivalente a 500 UF.
+
+Artículo 3.6 - Comportamiento de pago
+Cualquier mora vigente superior a 0 días en productos FinCore al momento de la evaluación implica que la solicitud queda en REQUIERE REVISIÓN. Mora superior a 30 días implica rechazo.
+
+Artículo 3.7 - Garantías y seguros obligatorios
+a) Hipoteca de primer grado a favor de FinCore Bank.
+b) Tasación del inmueble realizada por tasador externo inscrito en el registro del banco.
+c) Seguros obligatorios: desgravamen, incendio y sismo.
+d) Estudio de títulos aprobado por la fiscalía del banco.
+
+
+SECCIÓN 4. RESULTADOS DE LA EVALUACIÓN
+
+Artículo 4.1 - Veredictos posibles
+- APROBADO: el solicitante cumple todos los criterios aplicables.
+- REQUIERE REVISIÓN: no se incumple ningún criterio excluyente, pero existe al menos un criterio en zona de revisión (carga financiera intermedia, mora menor a 30 días, excepción de score, cliente PEP, alertas de compliance).
+- RECHAZADO: se incumple al menos un criterio excluyente.
+
+Artículo 4.2 - Fundamentación
+Todo veredicto debe registrar los criterios evaluados, el valor observado del cliente, el umbral de la política y el artículo que lo respalda. Las decisiones automatizadas deben ser explicables y auditables.
+
+Artículo 4.3 - Excepciones
+Sólo el Comité de Crédito puede aprobar excepciones, y nunca sobre criterios excluyentes relacionados con DICOM, créditos castigados o prevención de lavado de activos.
+
+
+SECCIÓN 5. CUMPLIMIENTO NORMATIVO Y PREVENCIÓN DE LAVADO DE ACTIVOS (PLA/FT)
+
+Artículo 5.1 - Marco normativo
+FinCore Bank aplica la Ley N° 19.913 que crea la Unidad de Análisis Financiero (UAF), sus circulares vigentes y la normativa de la Comisión para el Mercado Financiero (CMF) en materia de prevención de lavado de activos y financiamiento del terrorismo.
+
+Artículo 5.2 - Conozca a su Cliente (KYC)
+a) Antes de otorgar cualquier crédito debe verificarse la identidad del cliente, su domicilio, actividad económica y origen de los fondos.
+b) La información KYC debe actualizarse al menos cada 24 meses, o cada 12 meses para clientes de riesgo alto.
+
+Artículo 5.3 - Personas Expuestas Políticamente (PEP)
+a) Todo cliente PEP está sujeto a Debida Diligencia Reforzada (DDR).
+b) Cualquier crédito a un cliente PEP requiere aprobación de la Gerencia de Cumplimiento, independiente de su score o capacidad de pago. Por lo tanto, el veredicto automático para un PEP nunca puede ser superior a REQUIERE REVISIÓN.
+c) Debe documentarse el origen de los fondos y de su patrimonio.
+
+Artículo 5.4 - Operaciones en efectivo
+a) Toda operación en efectivo igual o superior al equivalente de USD 10.000 debe registrarse y reportarse a la UAF mediante el Reporte de Operaciones en Efectivo (ROE).
+b) Para efectos operativos, el equivalente referencial de USD 10.000 se fija en $9.300.000.
+
+Artículo 5.5 - Señales de alerta (operaciones inusuales)
+Se consideran señales de alerta, entre otras:
+a) Depósitos en efectivo recurrentes por montos cercanos o inmediatamente inferiores al umbral de reporte (fraccionamiento o "pitufeo").
+b) Movimientos que no guardan relación con la actividad económica o el ingreso declarado del cliente; por ejemplo, abonos mensuales que superan 3 veces el ingreso declarado.
+c) Transferencias internacionales de alto monto hacia jurisdicciones de baja o nula tributación o consideradas de alto riesgo.
+d) Clientes con menos de 12 meses de antigüedad en el banco que concentran grandes volúmenes de efectivo.
+
+Artículo 5.6 - Reporte de Operación Sospechosa (ROS)
+Cuando se detecta una o más señales de alerta, el Oficial de Cumplimiento debe evaluar el envío de un Reporte de Operación Sospechosa a la UAF. Mientras la evaluación esté pendiente, cualquier solicitud de crédito del cliente queda en estado REQUIERE REVISIÓN y no puede ser aprobada. Está prohibido informar al cliente que se encuentra bajo análisis (deber de reserva).
+
+Artículo 5.7 - Conservación de registros
+Los registros de operaciones y la documentación de evaluación crediticia deben conservarse por un plazo mínimo de 5 años.
+
+
+SECCIÓN 6. PROTECCIÓN DE DATOS Y USO DE INTELIGENCIA ARTIFICIAL
+
+Artículo 6.1 - Confidencialidad
+La información de clientes es confidencial y sólo puede ser consultada por personal autorizado y con un propósito legítimo de negocio.
+
+Artículo 6.2 - Uso de sistemas automatizados
+Los sistemas de apoyo a la decisión basados en inteligencia artificial sólo pueden acceder a los datos en modo de lectura. Ningún agente automatizado puede modificar, insertar o eliminar información de clientes, cuentas, créditos o transacciones. Toda recomendación automatizada debe ser revisable por un analista humano.

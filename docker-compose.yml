@@ -1,0 +1,48 @@
+name: fincore-hybrid-rag
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: fincore-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fincore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fincore_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-fincore}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      # Se usa TCP (-h 127.0.0.1): el servidor temporal de inicialización sólo escucha por socket,
+      # así el contenedor no se marca healthy hasta que init.sql terminó por completo.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB} && psql -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB} -tAc 'SELECT 1 FROM transacciones LIMIT 1' | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  api:
+    build: .
+    container_name: fincore-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fincore}:${POSTGRES_PASSWORD:-fincore_pass}@db:5432/${POSTGRES_DB:-fincore}
+      READONLY_DATABASE_URL: postgresql://${READONLY_USER:-fincore_reader}:${READONLY_PASSWORD:-fincore_reader_pass}@db:5432/${POSTGRES_DB:-fincore}
+      POLICIES_PATH: data/politicas_credito.txt
+      RAG_TOP_K: ${RAG_TOP_K:-5}
+      SQL_MAX_ROWS: ${SQL_MAX_ROWS:-200}
+      SQL_TIMEOUT_MS: ${SQL_TIMEOUT_MS:-5000}
+      SQL_MAX_RETRIES: ${SQL_MAX_RETRIES:-2}
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+volumes:
+  pgdata:
