@@ -30,8 +30,10 @@ logger = logging.getLogger("fincore.api")
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_pools()
-    if not get_settings().openai_configured:
-        logger.warning("OPENAI_API_KEY no configurada: /ingest y /chat responderán 503.")
+    s = get_settings()
+    if not s.llm_configured:
+        logger.warning("%s no configurada (LLM_PROVIDER=%s): /ingest y /chat responderán 503.",
+                       s.api_key_env_name, s.llm_provider)
     yield
     close_pools()
 
@@ -40,7 +42,7 @@ app = FastAPI(
     title="FinCore-Hybrid-RAG",
     version=__version__,
     description=(
-        "Agente híbrido bancario: **Text-to-SQL seguro** sobre PostgreSQL + **RAG** sobre políticas de "
+        "Agente híbrido bancario (OpenAI o Google Gemini): **Text-to-SQL seguro** sobre PostgreSQL + **RAG** sobre políticas de "
         "crédito y compliance (pgvector), orquestados por un **router agéntico en LangGraph**.\n\n"
         "Flujo recomendado: `POST /ingest` → `POST /chat`."
     ),
@@ -113,11 +115,13 @@ class SQLValidateResponse(BaseModel):
     reason: Optional[str] = None
 
 
-def _require_openai() -> None:
-    if not get_settings().openai_configured:
+def _require_llm() -> None:
+    s = get_settings()
+    if not s.llm_configured:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="OPENAI_API_KEY no configurada. Defínela en el archivo .env y reinicia: docker compose up -d",
+            detail=(f"{s.api_key_env_name} no configurada (LLM_PROVIDER={s.llm_provider}). "
+                    "Defínela en el archivo .env y reinicia: docker compose up -d"),
         )
 
 
@@ -140,16 +144,17 @@ def health() -> dict[str, Any]:
         "status": "ok",
         "version": __version__,
         **db,
-        "openai_configured": s.openai_configured,
-        "llm_model": s.llm_model,
-        "embedding_model": s.embedding_model,
+        "llm_provider": s.llm_provider,
+        "llm_configured": s.llm_configured,
+        "llm_model": s.active_llm_model,
+        "embedding_model": s.active_embedding_model,
     }
 
 
 @app.post("/ingest", response_model=IngestResponse, tags=["RAG"])
 def ingest(body: Optional[IngestRequest] = None) -> IngestResponse:
     """Vectoriza `data/politicas_credito.txt` y lo indexa en pgvector (idempotente: reemplaza la versión previa)."""
-    _require_openai()
+    _require_llm()
     from app.rag import ingest_policies
 
     body = body or IngestRequest()
@@ -175,7 +180,7 @@ def ingest_status() -> dict[str, Any]:
 @app.post("/chat", response_model=ChatResponse, tags=["Agente"])
 def chat(body: ChatRequest) -> ChatResponse:
     """Envía una pregunta al agente híbrido. El router decide entre SQL, RAG o ejecución híbrida."""
-    _require_openai()
+    _require_llm()
     from app.agent import run_agent
 
     t0 = time.perf_counter()

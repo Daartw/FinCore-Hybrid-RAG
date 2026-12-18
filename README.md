@@ -2,7 +2,7 @@
 
 **Agente híbrido bancario** que combina **Text-to-SQL seguro** sobre datos transaccionales y **RAG** sobre políticas de crédito y compliance, orquestados por un **router agéntico en LangGraph** que decide automáticamente qué fuente consultar y, en los casos híbridos, cruza ambos mundos para emitir un **veredicto de riesgo/elegibilidad auditable**.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688) ![LangGraph](https://img.shields.io/badge/LangGraph-0.2-purple) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED)
+![Python](https://img.shields.io/badge/Python-3.11-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688) ![LangGraph](https://img.shields.io/badge/LangGraph-0.2-purple) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED) ![LLM](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Gemini-orange)
 
 ---
 
@@ -11,7 +11,7 @@
 ```mermaid
 flowchart TD
     U[Usuario / Swagger] -->|POST /chat| API[FastAPI]
-    API --> R{Router<br/>gpt-4o-mini<br/>structured output}
+    API --> R{Router<br/>gpt-4o-mini / gemini-2.5-flash<br/>structured output}
     R -->|sql| S[sql_agent<br/>Text-to-SQL]
     R -->|rag| G[rag_agent<br/>búsqueda semántica]
     R -->|hybrid| S & G
@@ -21,7 +21,7 @@ flowchart TD
     S --> SY[synthesize<br/>respuesta / veredicto]
     G --> SY
     SY --> API
-    I[POST /ingest] -->|text-embedding-3-small| VEC
+    I[POST /ingest] -->|embeddings 1536d| VEC
 ```
 
 | Ruta | Cuándo | Ejemplo |
@@ -45,9 +45,20 @@ Un bloqueo de guardrail **no se reintenta**: se registra como evento de segurida
 ```bash
 git clone https://github.com/Daartw/FinCore-Hybrid-RAG.git
 cd FinCore-Hybrid-RAG
-cp .env.example .env          # agrega tu OPENAI_API_KEY
+cp .env.example .env          # configura el proveedor y su API key
 docker compose up --build
 ```
+
+### 🔀 Proveedor de IA: OpenAI o Google Gemini
+
+| Variable | OpenAI (por defecto) | Gemini (tier gratuito) |
+|----------|----------------------|------------------------|
+| `LLM_PROVIDER` | `openai` | `gemini` |
+| API key | `OPENAI_API_KEY` | `GOOGLE_API_KEY` ([obtener gratis](https://aistudio.google.com/apikey)) |
+| LLM | `gpt-4o-mini` | `gemini-2.5-flash` |
+| Embeddings | `text-embedding-3-small` (1536) | `gemini-embedding-001` (`output_dimensionality=1536`) |
+
+Ambos proveedores generan vectores de 1536 dimensiones, por lo que comparten el mismo esquema pgvector. Al cambiar de proveedor, vuelve a ejecutar `POST /ingest` (los espacios vectoriales no son intercambiables). La abstracción vive en `app/llm.py`: el grafo sólo depende de las interfaces de LangChain.
 
 Abre **http://localhost:8000/docs** y:
 
@@ -86,6 +97,7 @@ FinCore-Hybrid-RAG/
 ├── app/
 │   ├── __init__.py
 │   ├── config.py        # Settings (pydantic-settings)
+│   ├── llm.py           # Fábrica de LLM/embeddings: OpenAI o Gemini
 │   ├── database.py      # Pools psycopg, guardrails SQL, ejecución read-only, pgvector
 │   ├── rag.py           # Chunking con metadatos de sección/artículo, embeddings, retrieval
 │   ├── agent.py         # Grafo LangGraph: router → sql_agent / rag_agent → synthesize

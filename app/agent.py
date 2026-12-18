@@ -24,11 +24,11 @@ from functools import lru_cache
 from typing import Annotated, Any, Literal, Optional, TypedDict
 
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
 from app.config import get_settings
+from app.llm import get_chat_model
 from app.database import (
     SCHEMA_DESCRIPTION,
     SQLExecutionError,
@@ -163,12 +163,11 @@ Formato según el tipo de pregunta:
 
 
 # ---------------------------------------------------------------------------
-# LLMs (inicialización perezosa: la API arranca aunque no haya API key)
+# LLM (inicialización perezosa: la API arranca aunque no haya API key).
+# Proveedor configurable con LLM_PROVIDER (openai | gemini), ver app/llm.py
 # ---------------------------------------------------------------------------
-@lru_cache
-def _llm() -> ChatOpenAI:
-    s = get_settings()
-    return ChatOpenAI(model=s.llm_model, temperature=0, api_key=s.openai_api_key, timeout=60, max_retries=2)
+def _llm():
+    return get_chat_model()
 
 
 def _trace(step: str, started: float, **data: Any) -> list[dict[str, Any]]:
@@ -322,7 +321,10 @@ def synthesize_node(state: AgentState) -> dict[str, Any]:
     response = _llm().invoke(
         [SystemMessage(content=SYNTH_PROMPT), HumanMessage(content="\n\n".join(context))]
     )
-    return {"answer": str(response.content).strip(), "trace": _trace("synthesize", t0)}
+    content = response.content
+    if isinstance(content, list):  # algunos proveedores devuelven bloques de contenido
+        content = "".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in content)
+    return {"answer": str(content).strip(), "trace": _trace("synthesize", t0)}
 
 
 # ---------------------------------------------------------------------------

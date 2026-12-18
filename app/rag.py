@@ -5,26 +5,19 @@ from __future__ import annotations
 import bisect
 import logging
 import re
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.config import get_settings
 from app.database import replace_document_chunks, similarity_search
+from app.llm import get_embeddings
 
 logger = logging.getLogger("fincore.rag")
 
 _SECTION_RE = re.compile(r"^SECCI[ÓO]N\s+\d+\..*$", re.MULTILINE)
 _ARTICLE_RE = re.compile(r"^Art[íi]culo\s+\d+\.\d+.*$", re.MULTILINE)
-
-
-@lru_cache
-def get_embeddings() -> OpenAIEmbeddings:
-    s = get_settings()
-    return OpenAIEmbeddings(model=s.embedding_model, api_key=s.openai_api_key)
 
 
 def _headers_index(text: str, pattern: re.Pattern[str]) -> tuple[list[int], list[str]]:
@@ -67,7 +60,8 @@ def build_chunks(text: str, chunk_size: int, chunk_overlap: int) -> list[dict[st
                 "section": section,
                 "content": content,
                 "embed_text": f"{header}\n{content}" if header else content,
-                "metadata": {"article": article, "start_index": start, "chars": len(content)},
+                "metadata": {"article": article, "start_index": start, "chars": len(content),
+                             "embedding_model": get_settings().active_embedding_model},
             }
         )
     return chunks
@@ -99,7 +93,7 @@ def ingest_policies(
         "source": file_path.name,
         "characters": len(text),
         "chunks_indexed": stored,
-        "embedding_model": s.embedding_model,
+        "embedding_model": s.active_embedding_model,
         "sections_detected": sorted({c["section"] for c in chunks if c["section"]}),
     }
 
